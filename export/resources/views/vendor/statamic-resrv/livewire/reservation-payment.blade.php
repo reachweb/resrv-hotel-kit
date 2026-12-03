@@ -67,7 +67,7 @@
                         {{ $entry['id'] ? $entry['title'] : trans('statamic-resrv::frontend.reservationItemUnavailable') }}
                     </h2>
                     @if ($reservation->rate_id && $reservation->rate)
-                    <p class="text-sm text-muted mt-0.5">{{ $reservation->rate->title }}</p>
+                    <p class="text-sm text-muted mt-0.5">{{ $reservation->rate->titleFor() }}</p>
                     @endif
                 </div>
                 <div class="sm:text-right">

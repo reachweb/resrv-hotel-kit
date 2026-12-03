@@ -76,6 +76,7 @@
                     :data="$this->data"
                     :filter="$this->showOptions"
                     :entryId="$this->entry->id"
+                    :resultsId="$this->getId()"
                     :effectiveRateId="$this->effectiveRateId()"
                 />
             </div>
@@ -86,6 +87,7 @@
                     :data="$this->data"
                     :filter="$this->showExtras"
                     :entryId="$this->entry->id"
+                    :resultsId="$this->getId()"
                     :effectiveRateId="$this->effectiveRateId()"
                 />
             </div>
