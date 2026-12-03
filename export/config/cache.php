@@ -134,12 +134,11 @@ return [
     | storage. By default, no PHP classes will be unserialized from your
     | cache to prevent gadget chain attacks if your APP_KEY is leaked.
     |
-    | Resrv (and Statamic) cache framework objects such as Statamic Field
-    | instances and dynamic-pricing rows. Under Laravel 13's hardened default
-    | (false) those objects deserialize as __PHP_Incomplete_Class on every
-    | warm read, which breaks dynamic pricing, the availability-field lookup
-    | and CP entry saves. Allowing all classes restores the pre-13 behaviour
-    | these packages expect. Keep your APP_KEY secret (it always must be).
+    | Resrv before 6.7 cached objects such as Statamic Field instances and
+    | dynamic-pricing rows. Under Laravel 13's hardened default (false) they
+    | came back as __PHP_Incomplete_Class on warm reads, which broke dynamic
+    | pricing and CP entry saves. Resrv 6.7+ works with either value; the kit
+    | keeps the pre-13 behaviour. Keep your APP_KEY secret (it always must be).
     |
     */
 

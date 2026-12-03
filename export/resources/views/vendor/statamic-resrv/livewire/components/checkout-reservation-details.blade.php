@@ -26,7 +26,7 @@
 >
     <h2 class="t-h3 mb-0.5">{{ $entry->title }}</h2>
     @if ($reservation->rate_id)
-    <p class="text-sm text-muted">{{ $reservation->getRateLabel() }}</p>
+    <p class="text-sm text-muted">{{ $reservation->getRateLabel(\Statamic\Facades\Site::current()->handle()) }}</p>
     @endif
     <div wire:ignore id="resrv-reservation-details" x-show="open" x-bind="vw >= 1024 ? '' : { 'x-collapse': '' }">
         <div class="space-y-2 text-sm mt-4 pb-4 border-b border-line">

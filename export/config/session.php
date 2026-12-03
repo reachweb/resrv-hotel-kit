@@ -228,11 +228,10 @@ return [
     |
     */
 
-    // 'php' (not Laravel 13's 'json' default) is required: Livewire persists PHP
-    // objects to the session — e.g. Resrv's availability-search #[Session('resrv-search')]
-    // AvailabilityData Form. JSON serialization flattens that object to a plain array,
-    // so the next request throws "Cannot assign array to property ... of type
-    // AvailabilityData" when it hydrates. Exported with the kit.
+    // 'php' (not Laravel 13's 'json' default): Resrv before 6.7 stored its search
+    // as a PHP object in the session, which 'json' flattened, so the next request
+    // failed to hydrate it. Resrv 6.7+ stores arrays and works with either value;
+    // switching to 'json' loses a visitor's saved search once. Exported with the kit.
     'serialization' => 'php',
 
 ];

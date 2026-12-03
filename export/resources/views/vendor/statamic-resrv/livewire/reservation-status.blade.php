@@ -112,7 +112,7 @@
                         {{ $entry['id'] ? $entry['title'] : trans('statamic-resrv::frontend.reservationItemUnavailable') }}
                     </h2>
                     @if (! $reservation->isParent() && $reservation->rate_id)
-                    <p class="text-sm text-muted mt-0.5">{{ $reservation->getRateLabel() }}</p>
+                    <p class="text-sm text-muted mt-0.5">{{ $reservation->getRateLabel(\Statamic\Facades\Site::current()->handle()) }}</p>
                     @endif
                 </div>
                 <div class="sm:text-right">
@@ -128,7 +128,7 @@
                         <p class="text-sm text-muted">
                             {{ trans('statamic-resrv::frontend.reservationPeriod') }}
                             @if ($child->rate_id)
-                            &middot; {{ $child->getRateLabel() }}
+                            &middot; {{ $child->getRateLabel(\Statamic\Facades\Site::current()->handle()) }}
                             @endif
                         </p>
                         <p class="font-medium">

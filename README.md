@@ -28,7 +28,7 @@ until you add your own photos (see `IMAGES.md`).
 ## Requirements
 
 - PHP 8.4+ · Composer
-- Statamic **6** · Laravel 13 · Resrv **6.6.0+**
+- Statamic **6** · Laravel 13 · Resrv **6.7.0+**
 - Node 20+ (Tailwind v4 via Vite)
 - A [Resrv license](https://statamic.com/addons/reach/resrv) for production use —
   the addon is a paid composer dependency declared by this kit and installed from your
@@ -99,9 +99,13 @@ renders a graceful labelled placeholder until you drop the real file in.
 ## Things to know
 
 - **`config/cache.php` (`serializable_classes: true`) and `config/session.php`
-  (`serialization: 'php'`) are intentional** and ship with the kit. Resrv persists
-  real objects in the cache and session; Laravel's defaults silently break dynamic
-  pricing and 500 the second search request. Don't revert them.
+  (`serialization: 'php'`)** ship with the kit. Resrv releases before 6.7 needed them;
+  Resrv 6.7+ also works with Laravel 13's defaults, so you can switch back (a search
+  saved in a visitor's session is lost once, when you change the session setting).
+- **Offline bookings wait for their payment:** a booking made at checkout with the
+  offline gateway is held as **Awaiting payment**. The guest gets the payment request
+  email with your **Offline Payment Instructions**, and the booking is confirmed when you
+  **Mark as paid** in the CP (or cancel it if the money never arrives).
 - **Static caching:** if you enable Statamic's static caching, you must exclude the
   booking surfaces — they're session-driven Livewire. At minimum exclude `/checkout`,
   `/checkout-complete`, `/manage-booking`, `/pay`, `/rooms`, `/rooms/*`, `/spa/*`, the
@@ -116,7 +120,7 @@ renders a graceful labelled placeholder until you drop the real file in.
 - **Guest self-service pages:** `/manage-booking` (Resrv's reservation status page)
   lets guests look up a booking by email and reference, or open it from the "Manage
   your booking" link in the confirmation email, and cancel it inside the free
-  cancellation window. Offline bookings are view only. `/pay` is the payment page for
+  cancellation window. Offline bookings show their status but can't be cancelled online. `/pay` is the payment page for
   reservations you create in the CP: guests reach it from the signed link in the
   payment request email. Both are wired under **Resrv → Settings → Checkout**. Replace
   the demo **Offline Payment Instructions** (bank details) there before going live.

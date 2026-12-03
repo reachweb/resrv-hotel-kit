@@ -283,10 +283,16 @@ Alpine.data('datepicker', ($wire, disabledDays = false) => ({
         if (!this.availabilityCalendar || Object.keys(this.availabilityCalendar).length === 0) return {};
         const cal = this.availabilityCalendar;
         const symbol = '{{ config('resrv-config.currency_symbol') }}';
+        const booked = @js(__('statamic-resrv::frontend.dateBooked'));
         return (date) => {
             const info = cal[date.toISO()];
             if (info && info.available > 0) {
                 return { label: symbol + Math.round(info.price), availability: 'available' };
+            }
+            // The calendar of one rate across several entries tells a booked day from one the
+            // rate isn't offered on, which it leaves out.
+            if (info && info.status === 'booked') {
+                return { label: booked, availability: 'unavailable', cssClass: 'rc-day--booked' };
             }
             return { availability: 'unavailable' };
         };

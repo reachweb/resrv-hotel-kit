@@ -1,7 +1,7 @@
 ---
 id: checkout-complete
 blueprint: page
-title: 'Booking Confirmed'
+title: 'Your Booking'
 template: checkout-complete
 seo_noindex: true
 ---
